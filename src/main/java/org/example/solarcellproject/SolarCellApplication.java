@@ -10,9 +10,9 @@ import java.io.IOException;
 public class SolarCellApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(SolarCellApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader fxmlLoader = new FXMLLoader(SolarCellApplication.class.getResource("solar-data-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 1500, 1000);
+        stage.setTitle("Solar Data App");
         stage.setScene(scene);
         stage.show();
     }
