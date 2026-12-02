@@ -35,7 +35,7 @@ public class SolarCellController {
             // if SID for data = Param SID
             if (data.getSID() == SID) {
                 // if date for data isn't before Param startDate and isn't after Param endDate
-                if (!data.getSolarDate().isBefore(startDate) && data.getSolarDate().isBefore(endDate)){
+                if (!data.getSolarDate().isBefore(startDate) && !data.getSolarDate().isAfter(endDate)){
                     // add data to AL
                     solarDataForSIDandDate.add(data);
                 }
@@ -46,7 +46,7 @@ public class SolarCellController {
         solarGraph.getData().clear();
         // set title of barChart to "Solar Cell Data"
         solarGraph.setTitle("Solar Cell Data");
-        // set label for x-axis to "Date or DateTime" using if statement
+        // set label for x-axis to "Date or DateTime" using if statement based on showHourly boolean
         if (showHourly) {
             solarGraph.getXAxis().setLabel("DateTime");
         } else {
@@ -63,33 +63,56 @@ public class SolarCellController {
         solarDataSeries .setName(String.valueOf(SID));
         // if else for showHourly
         if (showHourly) {
+            // we run thru all the data in the arraylist using a for loop
             for (SolarData data : solarDataForSIDandDate) {
+                // format the datetime to only include the year month day and hour
                 String dateTimeHourly = data.getSolarDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH"));
+                // get the totalpower to add, i.e. the offline solar power + the solar power since both can be above 0 at the same time.
                 int totalPowerToAdd = data.getSolarOfflinePower() + data.getSolarPower();
+                // add to data point to series
                 solarDataSeries.getData().add(new XYChart.Data<>(dateTimeHourly, totalPowerToAdd));
             }
         } else {
+            // init current date to be null
             String currentDate = null;
+            // init total power to be zero
             int totalPowerToAdd = 0;
 
+            // for loop running thru all data in the AL
             for (SolarData data : solarDataForSIDandDate) {
+                // we format the date to only include year month and day.
                 String dateOnly = data.getSolarDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+                // power calculation, same as before, we plus offline and online power.
                 int power = data.getSolarOfflinePower() + data.getSolarPower();
+                // if the current date is null then we set it to the date we formatted earlier
                 if (currentDate == null) {
                     currentDate = dateOnly;
                 }
+                // if the date formatted earlier equals current date then we add the power to the total
                 if (dateOnly.equals(currentDate)) {
                     totalPowerToAdd += power;
-                } else {
+                }
+                // else (i.e. if the date is not null or the same as before)
+                else {
+                    // we add the current date and the total power we calculated to the series
                     solarDataSeries.getData().add(new XYChart.Data<>(currentDate, totalPowerToAdd));
+                    // set current date to the new date
                     currentDate = dateOnly;
+                    // add power to total
                     totalPowerToAdd = power;
                 }
             }
+            /*
+             collecting the last days in the arraylist,
+             it only adds to series if there is a date change,
+             so for the last date we need to add it to the series as well,
+             this can be checked if the date is not null.
+            */
             if (currentDate != null) {
                 solarDataSeries.getData().add(new XYChart.Data<>(currentDate, totalPowerToAdd));
             }
         }
+        // set the charts data to the series
         solarGraph.getData().setAll(solarDataSeries );
     }
 
