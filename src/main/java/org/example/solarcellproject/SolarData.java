@@ -3,7 +3,8 @@ package org.example.solarcellproject;
 import java.time.LocalDateTime;
 
 /**
- * A class to contain data
+ * A class to contain data about solar power production in solar cell sites,
+ * distinguishable by their unique site IDs (sid).
  */
 public class SolarData {
     int sid;
@@ -13,7 +14,8 @@ public class SolarData {
     int offlinePower;
 
     /**
-     *
+     * When creating an object of the SolarData class, all information about production must be provided (accumulated
+     * power production (total power) and power
      * @param solarDate The date and time for the power production data.
      * @param sid The ID of the solar power site.
      * @param totalPower The accumulated power produced until this point.
