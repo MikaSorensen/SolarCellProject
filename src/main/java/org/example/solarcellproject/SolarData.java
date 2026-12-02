@@ -7,11 +7,11 @@ import java.time.LocalDateTime;
  * distinguishable by their unique site IDs (sid).
  */
 public class SolarData {
-    int sid;
-    LocalDateTime solarDate;
-    int totalPower;
-    int power;
-    int offlinePower;
+    private int sid;
+    private LocalDateTime solarDate;
+    private int totalPower;
+    private int power;
+    private int offlinePower;
 
     /**
      * When creating an object of the SolarData class, all information about production must be provided (accumulated
