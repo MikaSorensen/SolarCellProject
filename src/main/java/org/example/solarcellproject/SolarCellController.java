@@ -17,31 +17,34 @@ public class SolarCellController {
 
     /**
      *
-     *
-     * This Method was made using **COMMENT-FIRST-CODING**.
      * @param solarData
      * @param SID
      * @param startDate
      * @param endDate
-     * @param showHourly
+     * @return
      */
-    public void makeBarChart(ArrayList<SolarData> solarData, int SID, LocalDateTime startDate, LocalDateTime endDate, boolean showHourly) {
+    public ArrayList<SolarData> populateFilteredALWithSolarData(ArrayList<SolarData> solarData, int SID, LocalDateTime startDate, LocalDateTime endDate) {
+        ArrayList<SolarData> solarDataForSIDAndDate = new ArrayList<>();
 
-        // Make ArrayList for holding relevant data
-        ArrayList<SolarData> solarDataForSIDandDate = new ArrayList<>();
-
-        // for SolarData in the Param solarData
         for (SolarData data : solarData) {
-            // if SID for data = Param SID
             if (data.getSID() == SID) {
-                // if date for data isn't before Param startDate and isn't after Param endDate
                 if (!data.getSolarDate().isBefore(startDate) && !data.getSolarDate().isAfter(endDate)){
-                    // add data to AL
-                    solarDataForSIDandDate.add(data);
+                    solarDataForSIDAndDate.add(data);
                 }
             }
         }
+        return solarDataForSIDAndDate;
+    }
 
+    /**
+     *
+     *
+     * This Method was made using **COMMENT-FIRST-CODING**.
+     * @param solarDataForSIDAndDate
+     * @param showHourly
+     * @param SID
+     */
+    public void makeBarChart(ArrayList<SolarData> solarDataForSIDAndDate, boolean showHourly, int SID) {
         // clear data
         solarGraph.getData().clear();
         // set title of barChart to "Solar Cell Data"
@@ -60,11 +63,11 @@ public class SolarCellController {
         // make the xychart series, it should have string for the dates and number for the values
         XYChart.Series<String, Number> solarDataSeries  = new XYChart.Series<>();
         // set name of string to the Param SID
-        solarDataSeries .setName(String.valueOf(SID));
+        solarDataSeries.setName(String.valueOf(SID));
         // if else for showHourly
         if (showHourly) {
             // we run thru all the data in the arraylist using a for loop
-            for (SolarData data : solarDataForSIDandDate) {
+            for (SolarData data : solarDataForSIDAndDate) {
                 // format the datetime to only include the year month day and hour
                 String dateTimeHourly = data.getSolarDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH"));
                 // get the totalpower to add, i.e. the offline solar power + the solar power since both can be above 0 at the same time.
@@ -79,7 +82,7 @@ public class SolarCellController {
             int totalPowerToAdd = 0;
 
             // for loop running thru all data in the AL
-            for (SolarData data : solarDataForSIDandDate) {
+            for (SolarData data : solarDataForSIDAndDate) {
                 // we format the date to only include year month and day.
                 String dateOnly = data.getSolarDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
                 // power calculation, same as before, we plus offline and online power.
