@@ -2,17 +2,22 @@
 
 <?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="445.0" prefWidth="667.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.solarcellproject.SolarCellController">
+<AnchorPane maxHeight="1000.0" maxWidth="1500.0" minHeight="1000.0" minWidth="1500.0" prefHeight="1000.0" prefWidth="1500.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.solarcellproject.SolarCellController">
    <children>
-      <ChoiceBox fx:id="sitePicker" layoutX="29.0" layoutY="48.0" prefWidth="150.0" />
-      <DatePicker fx:id="dateStart" layoutX="192.0" layoutY="48.0" promptText="Pick Start Date" />
-      <DatePicker fx:id="dateEnd" layoutX="379.0" layoutY="48.0" promptText="Pick End Date" />
-      <Button fx:id="submitButton" layoutX="560.0" layoutY="38.0" mnemonicParsing="false" onAction="#onSubmitButtonClick" prefHeight="45.0" prefWidth="78.0" style="-fx-background-color: #000000;" text="Submit" textFill="WHITE" />
-      <Button fx:id="fileChooser" layoutX="143.0" layoutY="99.0" mnemonicParsing="false" style="-fx-background-color: #000000;" text="FileChooser" textFill="WHITE" />
-      <CheckBox fx:id="showHourly" layoutX="14.0" layoutY="103.0" mnemonicParsing="false" text="Show Hourly" textFill="#3200f8" />
-      <BarChart fx:id="solarGraph" layoutX="36.0" layoutY="121.0" prefHeight="275.0" prefWidth="610.0">
+      <ChoiceBox fx:id="sitePicker" layoutX="88.0" layoutY="217.0" prefWidth="150.0" />
+      <DatePicker fx:id="startDatePicker" layoutX="84.0" layoutY="169.0" promptText="Pick Start Date" />
+      <DatePicker fx:id="endDatePicker" layoutX="276.0" layoutY="169.0" promptText="Pick End Date" />
+      <Button fx:id="submitButton" layoutX="276.0" layoutY="219.0" mnemonicParsing="false" onAction="#onSubmitButtonClick" prefHeight="125.0" prefWidth="175.0" style="-fx-background-color: #333333;" text="Submit" textFill="WHITE">
+         <font>
+            <Font name="Impact" size="39.0" />
+         </font></Button>
+      <Button fx:id="fileChooser" layoutX="84.0" layoutY="256.0" mnemonicParsing="false" onAction="#onFileChooserButtonClick" prefHeight="25.0" prefWidth="150.0" style="-fx-background-color: #333333;" text="FileChooser" textFill="WHITE" />
+      <CheckBox fx:id="showHourly" layoutX="84.0" layoutY="300.0" mnemonicParsing="false" prefWidth="174.0" style="-fx-text-fill: black;" text="Show Hourly" textFill="#3200f8" />
+      <BarChart fx:id="solarGraph" layoutX="53.0" layoutY="352.0" prefHeight="542.0" prefWidth="1413.0">
         <xAxis>
           <CategoryAxis side="BOTTOM" />
         </xAxis>
@@ -20,6 +25,17 @@
           <NumberAxis side="LEFT" />
         </yAxis>
       </BarChart>
-      <Label fx:id="allTogether" layoutX="126.0" layoutY="388.0" prefHeight="18.0" prefWidth="297.0" text="Label" />
+      <Label fx:id="allTogether" layoutX="100.0" layoutY="919.0" prefHeight="18.0" prefWidth="297.0" />
+       <ImageView fitHeight="236.0" fitWidth="630.0" layoutX="482.0" layoutY="128.0" pickOnBounds="true" preserveRatio="true">
+           <image>
+               <Image url="@solar_cell_viewer_banner.png" />
+           </image>
+       </ImageView>
+      <Label layoutX="86.0" layoutY="46.0" prefHeight="62.0" prefWidth="463.0" text="Solar Cell Data Viewer">
+         <font>
+            <Font name="Impact" size="50.0" />
+         </font>
+      </Label>
+
    </children>
 </AnchorPane>

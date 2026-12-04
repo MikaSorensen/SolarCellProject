@@ -15,8 +15,6 @@ public class SolarDataReader {
 
     // Instance variables
     private ArrayList<SolarData> solarDataList = new ArrayList<>();
-    private LocalDateTime solarDataDateStart;
-    private LocalDateTime solarDataDateEnd;
     private LocalDateTime entryDate = null;
     private int siteID;
     private int power;
@@ -27,11 +25,6 @@ public class SolarDataReader {
     private String DELIMITER = ",";
 
     public SolarDataReader() {
-
-    }
-    public SolarDataReader(LocalDateTime solarDataDateStart, LocalDateTime solarDataDateEnd) {
-        this.solarDataDateStart = solarDataDateStart;
-        this.solarDataDateEnd = solarDataDateEnd;
     }
 
     /**
@@ -155,17 +148,5 @@ public class SolarDataReader {
         totalPower = 0;
         offlinePower = 0;
         entryDate = null;
-    }
-
-    public void setSolarDataDateStart(LocalDateTime solarDataDateStart) {
-        this.solarDataDateStart = solarDataDateStart;
-    }
-
-    public void setSolarDataDateEnd(LocalDateTime solarDataDateEnd) {
-        this.solarDataDateEnd = solarDataDateEnd;
-    }
-
-    public void setSiteID(int siteID) {
-        this.siteID = siteID;
     }
 }
