@@ -2,6 +2,7 @@
 
 <?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
@@ -25,5 +26,16 @@
         </yAxis>
       </BarChart>
       <Label fx:id="allTogether" layoutX="100.0" layoutY="919.0" prefHeight="18.0" prefWidth="297.0" />
+       <ImageView fitHeight="236.0" fitWidth="630.0" layoutX="482.0" layoutY="128.0" pickOnBounds="true" preserveRatio="true">
+           <image>
+               <Image url="@solar_cell_viewer_banner.png" />
+           </image>
+       </ImageView>
+      <Label layoutX="86.0" layoutY="46.0" prefHeight="62.0" prefWidth="463.0" text="Solar Cell Data Viewer">
+         <font>
+            <Font name="Impact" size="50.0" />
+         </font>
+      </Label>
+
    </children>
 </AnchorPane>
