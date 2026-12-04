@@ -97,6 +97,7 @@ public class SolarCellController {
         FileChooser fileChooserWindow = new FileChooser();
 
         fileChooserWindow.setTitle("Select a file");
+        fileChooserWindow.getExtensionFilters().setAll(new FileChooser.ExtensionFilter("CSV Files (*.csv)", "*.csv"));
 
         selectedFile = fileChooserWindow.showOpenDialog(fileChooser.getScene().getWindow());
 
