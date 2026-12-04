@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.solarcellproject.SolarCellController" />
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="445.0" prefWidth="667.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.solarcellproject.SolarCellController">
+   <children>
+      <ChoiceBox fx:id="sitePicker" layoutX="29.0" layoutY="48.0" prefWidth="150.0" />
+      <DatePicker fx:id="dateStart" layoutX="192.0" layoutY="48.0" promptText="Pick Start Date" />
+      <DatePicker fx:id="dateEnd" layoutX="379.0" layoutY="48.0" promptText="Pick End Date" />
+      <Button fx:id="submitButton" layoutX="560.0" layoutY="38.0" mnemonicParsing="false" onAction="#onSubmitButtonClick" prefHeight="45.0" prefWidth="78.0" style="-fx-background-color: #000000;" text="Submit" textFill="WHITE" />
+      <Button fx:id="fileChooser" layoutX="143.0" layoutY="99.0" mnemonicParsing="false" style="-fx-background-color: #000000;" text="FileChooser" textFill="WHITE" />
+      <CheckBox fx:id="showHourly" layoutX="14.0" layoutY="103.0" mnemonicParsing="false" text="Show Hourly" textFill="#3200f8" />
+      <BarChart fx:id="solarGraph" layoutX="36.0" layoutY="121.0" prefHeight="275.0" prefWidth="610.0">
+        <xAxis>
+          <CategoryAxis side="BOTTOM" />
+        </xAxis>
+        <yAxis>
+          <NumberAxis side="LEFT" />
+        </yAxis>
+      </BarChart>
+      <Label fx:id="allTogether" layoutX="126.0" layoutY="388.0" prefHeight="18.0" prefWidth="297.0" text="Label" />
+   </children>
+</AnchorPane>
