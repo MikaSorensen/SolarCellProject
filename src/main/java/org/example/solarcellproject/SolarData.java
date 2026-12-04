@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
  * distinguishable by their unique site IDs (sid).
  */
 public class SolarData {
+
+}
     private int sid;
     private LocalDateTime solarDate;
     private int totalPower;

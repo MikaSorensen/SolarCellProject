@@ -11,6 +11,8 @@ import java.util.Scanner;
  * of SolarData model objects corresponding to the entire list.
  */
 public class SolarDataReader {
+
+
     // Instance variables
     private ArrayList<SolarData> solarDataList = new ArrayList<>();
     private LocalDateTime solarDataDateStart;
