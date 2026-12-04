@@ -13,7 +13,7 @@ class SolarDataReaderTest {
         // Arrange
         SolarDataReader solarDataReader = new SolarDataReader();
         ArrayList<SolarData> solarDataList;
-        File filePath = new File("src/main/resources/org/example/solarcellproject/solar data.csv");
+        File filePath = new File("C:\\Users\\benno\\Desktop\\Assignments\\solar data.csv");
         // Act
         solarDataList = solarDataReader.readFileAndGetData(filePath);
         // Assert
