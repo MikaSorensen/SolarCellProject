@@ -22,7 +22,8 @@ public class SolarDataReader {
     private int offlinePower;
 
     // Declare and set delimiter constant, as we know the delimiter remains the same.
-    private String DELIMITER = ",";
+    private final String DELIMITER = ",";
+    private final String FIRST_LINE = "_id,time,sid,total,online,offline";
 
     public SolarDataReader() {
     }
@@ -80,9 +81,12 @@ public class SolarDataReader {
             throw new RuntimeException(e);
         }
 
-        // The first line of the .csv file just contains names of the fields we are accessing.
-        // We don't need that, so we skip that line.
-        sc.nextLine();
+
+        // Check if the first line has different formatting compared to the file we are trying to read. If yes, return 0.
+        String firstLine = sc.nextLine();
+        if(!firstLine.equals(FIRST_LINE)) {
+            return 0;
+        }
 
         // If there are still lines to be read, the loop will continue
         while(sc.hasNext()) {
