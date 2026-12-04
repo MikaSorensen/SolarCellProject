@@ -8,12 +8,12 @@ import java.time.LocalDateTime;
  */
 public class SolarData {
 
-}
     private int sid;
     private LocalDateTime solarDate;
     private int totalPower;
     private int power;
     private int offlinePower;
+    private int relationBetweenWattsAndKiloWatts = 1000;
 
     /**
      * When creating an object of the SolarData class, all information about production must be provided (accumulated
@@ -35,7 +35,7 @@ public class SolarData {
     /**
      * @return The site id for the given hourly production data.
      */
-    public int getSid() {
+    public int getSID() {
         return sid;
     }
 
@@ -50,20 +50,20 @@ public class SolarData {
      * @return Total power produced for the given site at the corresponding time slot.
      */
     public int getTotalPower() {
-        return totalPower;
+        return totalPower / relationBetweenWattsAndKiloWatts;
     }
 
     /**
      * @return The amount of power (Wh) produced in a given hour
      */
-    public int getPower() {
-        return power;
+    public int getSolarPower() {
+        return power / relationBetweenWattsAndKiloWatts;
     }
 
     /**
      * @return The amount of power (Wh) produced in a given hour, where the site is not connected to the server.
      */
-    public int getOfflinePower() {
-        return offlinePower;
+    public int getSolarOfflinePower() {
+        return offlinePower / relationBetweenWattsAndKiloWatts;
     }
 }
