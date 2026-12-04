@@ -94,6 +94,13 @@ public class SolarCellController {
 
     private void configureChoiceBox() {
 
+        ArrayList<Integer> SIDs = createSiDArrayList();
+
+        sitePicker.getItems().clear();
+        sitePicker.getItems().addAll(SIDs);
+    }
+
+    private ArrayList<Integer> createSiDArrayList() {
         ArrayList<Integer> SIDs = new ArrayList<>();
 
         for (SolarData data : solarData) {
@@ -101,9 +108,7 @@ public class SolarCellController {
                 SIDs.add(data.getSID());
             }
         }
-
-        sitePicker.getItems().clear();
-        sitePicker.getItems().addAll(SIDs);
+        return SIDs;
     }
 
 }
