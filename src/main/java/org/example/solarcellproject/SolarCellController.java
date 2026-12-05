@@ -82,8 +82,7 @@ public class SolarCellController {
 
         BigInteger totalPowerDifference = calculateTotalDifferenceInPower(solarDataFiltered);
 
-        allTogether.setText(totalPowerDifference + "kWh");
-
+        allTogether.setText(String.format("The total difference between the start date and end date is %d kWh", totalPowerDifference));
     }
 
     /**
