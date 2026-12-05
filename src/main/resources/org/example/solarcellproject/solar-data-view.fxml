@@ -25,7 +25,7 @@
           <NumberAxis side="LEFT" />
         </yAxis>
       </BarChart>
-      <Label fx:id="allTogether" layoutX="100.0" layoutY="919.0" prefHeight="18.0" prefWidth="297.0" />
+      <Label fx:id="allTogether" layoutX="100.0" layoutY="897.0" prefHeight="40.0" prefWidth="766.0" />
        <ImageView fitHeight="236.0" fitWidth="630.0" layoutX="482.0" layoutY="128.0" pickOnBounds="true" preserveRatio="true">
            <image>
                <Image url="@solar_cell_viewer_banner.png" />
