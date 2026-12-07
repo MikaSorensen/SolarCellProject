@@ -72,7 +72,7 @@ public class SolarCellController {
         boolean showHourlyBoolean=showHourly.isSelected();
         File file=selectedFile;
 
-        if (!file.exists()) {
+        if(file == null || !file.exists() || SID == null) {
             return;
         }
 
